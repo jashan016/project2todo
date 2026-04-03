@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { addTask, deleteTask, getCompletedTaskCount, toggleTask } from './taskState'
-import { Task } from './taskTypes'
+import type { Task } from './taskTypes'
 
 describe('taskState', () => {
   it('adds a trimmed task to the top of the list', () => {

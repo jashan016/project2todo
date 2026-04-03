@@ -1,4 +1,4 @@
-import { Task } from '../tasks/taskTypes'
+import type { Task } from '../tasks/taskTypes'
 
 type TaskListProps = {
   completedCount: number

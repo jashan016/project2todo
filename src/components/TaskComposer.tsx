@@ -1,9 +1,11 @@
+import type { FormEvent, RefObject } from 'react'
+
 type TaskComposerProps = {
   errorMessage: string
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void
   onTitleChange: (nextTitle: string) => void
   title: string
-  titleInputRef: React.RefObject<HTMLInputElement | null>
+  titleInputRef: RefObject<HTMLInputElement | null>
 }
 
 function TaskComposer({

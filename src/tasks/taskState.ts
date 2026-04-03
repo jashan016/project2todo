@@ -1,4 +1,4 @@
-import { Task } from './taskTypes'
+import type { Task } from './taskTypes'
 
 const createTaskId = () => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {

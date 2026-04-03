@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import {
   addTask,
   deleteTask as deleteTaskFromState,
@@ -6,12 +7,13 @@ import {
   toggleTask as toggleTaskInState,
 } from '../tasks/taskState'
 import { loadTasks, saveTasks } from '../tasks/taskStorage'
+import type { Task } from '../tasks/taskTypes'
 
 type UseTaskWorkflowResult = {
   state: {
     title: string
     errorMessage: string
-    tasks: ReturnType<typeof loadTasks>
+    tasks: Task[]
     completedCount: number
   }
   actions: {
@@ -21,12 +23,12 @@ type UseTaskWorkflowResult = {
     deleteTask: (taskId: string) => void
   }
   refs: {
-    titleInputRef: React.RefObject<HTMLInputElement | null>
+    titleInputRef: RefObject<HTMLInputElement | null>
   }
 }
 
 export const useTaskWorkflow = (): UseTaskWorkflowResult => {
-  const [tasks, setTasks] = useState(() => loadTasks())
+  const [tasks, setTasks] = useState<Task[]>(() => loadTasks())
   const [title, setTitle] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
   const titleInputRef = useRef<HTMLInputElement>(null)

@@ -1,4 +1,4 @@
-import { Task } from './taskTypes'
+import type { Task } from './taskTypes'
 
 export const TASK_STORAGE_KEY = 'project2todo.tasks'
 
